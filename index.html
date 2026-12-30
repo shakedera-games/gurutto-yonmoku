@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ぐるっと四目のデータ</title>
+<meta name="description" content="盤をくるっと回して起こすと、コマが全部落ちてならび直す、2人のゲーム「ぐるっと四目」の3Dプリントのデータと設計ファイル。">
+<meta property="og:title" content="ぐるっと四目のデータ"><meta property="og:type" content="website">
+<style>
+:root{--ji:#1d2430;--usui:#5b6575;--sen:#d5dae2;--kami:#f4f6f9;--shiro:#fff;--aka:#d3302f;--ao:#2457c5;--midori:#1a8536;--daidai:#b8520a;--yoru:#12161f}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kami);color:var(--ji);font:16px/1.8 "BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif}
+.w{max-width:820px;margin:0 auto;padding:0 16px}
+header{background:var(--yoru);color:#fff;padding:36px 0 28px}
+h1{font-size:clamp(26px,6.5vw,42px);line-height:1.3;margin:0 0 8px;text-wrap:balance}header p{margin:0;color:#c5cddb}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}nav a{color:#fff;text-decoration:none;border:1px solid #465168;border-radius:8px;padding:8px 14px;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:#263045}
+section{padding:36px 0;border-bottom:1px solid var(--sen)}h2{font-size:24px;line-height:1.4;margin:0 0 8px}h3{font-size:17px;margin:24px 0 6px}
+p{margin:0 0 12px}small,.usui{color:var(--usui);font-size:14px}a{color:var(--ao)}ol,ul{margin:0 0 12px;padding-left:1.4em}li+li{margin-top:4px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:10px;border:0;background:var(--ao);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.b:hover{filter:brightness(1.12)}.b.n{background:var(--shiro);color:var(--ji);border:1px solid #98a2b3}.r{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+pre{margin:0;background:var(--yoru);color:#dfe6f2;border-radius:10px;padding:16px;height:420px;overflow:auto;font:13px/1.6 "BIZ UDGothic",Consolas,Menlo,monospace;tab-size:2}
+.hyo{overflow-x:auto;margin:0 0 12px}table{border-collapse:collapse;width:100%;background:var(--shiro)}th,td{text-align:left;padding:10px 12px;border:1px solid var(--sen)}th{background:#e8ecf2;font-weight:700;white-space:nowrap}
+td b{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px;border:1px solid #0003}td.a{font-weight:700;white-space:nowrap}
+table.p td:nth-child(2),table.p td:nth-child(3){white-space:nowrap}table.p a{display:inline-block;padding:4px 0}
+.zu svg{display:block;min-width:640px;width:100%;height:auto}.e{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0}figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--sen)}figcaption{font-size:14px;color:var(--usui);line-height:1.6;margin-top:6px}
+.chu{background:#fff4e6;border-left:5px solid var(--daidai);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}.chu p:last-child,.chu ul:last-child{margin-bottom:0}
+footer{padding:28px 0 48px;color:var(--usui);font-size:14px}
+@media(max-width:480px){th,td{padding:9px 8px;font-size:15px}}
+#asobi{background:#ecebe6;border-radius:8px;margin:24px 0 0;padding:16px 12px;color:#1d2430}#asobi p{color:#1d2430;text-align:center;margin:0}#iu{font-weight:700;min-height:3.6em}
+#ban{position:relative;width:min(100%,320px);aspect-ratio:1;margin:12px auto;background:#efe2c2;border:6px solid #cdbd93;border-radius:12px}#ban.t{transition:transform .5s}
+#ban button{position:absolute;width:20%;height:20%;padding:0;border:1px solid #d9cba4;background:none;cursor:pointer;border-radius:6px}#ban button:hover:enabled{background:#fff8}
+#ban i{position:absolute;width:20%;height:20%;padding:2px;pointer-events:none;font-style:normal}#ban i.t{transition:top .4s ease-in,left .4s}#ban i span{display:flex;align-items:center;justify-content:center;height:100%;border-radius:8px;color:#fff;font:700 24px/1 sans-serif}
+#ban .k0 span{background:#c8281c}#ban .k1 span{background:#a87208}#ban .w span{outline:4px solid #1d2430;outline-offset:-4px}
+#asobi .r{justify-content:center;margin:8px 0 0}#asobi .b{padding:8px 14px}#asobi .b:disabled{opacity:.4;cursor:default}
+#asobi select{font:inherit;font-size:16px;padding:8px;border-radius:8px;border:1px solid #98a2b3;background:#fff;color:#1d2430;max-width:100%}#asobi .mijika{margin-top:10px}#asobi label[hidden]{display:none}#iu{min-height:3.6em;margin-top:8px}
+table.p td:nth-child(2){white-space:normal}table.p td.n{white-space:nowrap}table.p small{display:block}
+</style></head><body>
+<header><div class="w"><h1>ぐるっと四目のデータ</h1><p>盤をくるっと回して起こすと、コマが全部落ちて、ならびが変わる。2人で遊ぶゲームです。電子工作も、ねじも、いりません。</p>
+<div id="asobi"><div class="r"><label>相手 <select id="aite"><option value="0">2人で遊ぶ</option><option value="1" selected>コンピューター（よわい）</option><option value="2">コンピューター（ふつう）</option><option value="4">コンピューター（つよい）</option></select></label><label id="junban">自分は <select id="jibun"><option value="0">先（赤○）</option><option value="1">後（金×）</option></select></label></div>
+<p id="iu" role="status"></p><div id="ban"></div><p class="usui">下が手前。起こすと、下へ落ちます</p>
+<div class="r"><button class="b" data-k="3">左へ回して起こす</button><button class="b" data-k="0">そのまま起こす</button><button class="b" data-k="1">右へ回して起こす</button><button class="b" data-k="2">半分回して起こす</button><button class="b n" id="hajime">はじめから</button></div>
+<p class="usui mijika">ますに置くか、回して起こす。<b>起こして落ちた後</b>に4つならべば勝ち</p></div>
+<p class="r"><a class="b n" href="asobu.html">ゲームだけの画面を開く</a></p><nav><a href="#yonde">先に読んでください</a><a href="#data">印刷データ</a><a href="#suru">刷り方</a><a href="#kumu">組み立て</a><a href="#asobu">遊び方</a><a href="#naosu">直した所</a><a href="#sekkei">設計ファイル</a></nav></div></header>
+<main>
+<section id="yonde"><div class="w"><h2>先に読んでください</h2>
+<div class="chu"><p><strong>5×5のゲーム（箱型）は、まだだれも刷っていません。</strong></p><p>作った本人が刷って動かしたのは、3×3のお試し版です。コマを6こ入れて、回して、起こして、ちゃんと落ちました。5×5のゲームは、同じしくみを大きくした物で、部品がぶつからない事を計算で確かめただけです。</p></div>
+<p>だから、<strong>まずお試し版（A）を刷るのがおすすめ</strong>です。自分のプリンターで軽く回って、コマが落ちたら、5×5（B）へ進んでください。</p>
+<p>5×5を作った人は、うまくいっても、いかなくても、動画のコメントで教えてください。</p>
+<div class="e"><figure><img src="e/tameshi.jpg" alt="3×3のお試し版。左はねかせた所、右は起こした所" width="960" height="697" loading="lazy"><figcaption>A お試し版（3×3）。本人が刷って、動いた</figcaption></figure><figure><img src="e/okosu.jpg" alt="5×5の箱を起こした所" width="960" height="697" loading="lazy"><figcaption>B 5×5のゲーム（箱型）。盤もコマも全部の部品。まだ刷っていない</figcaption></figure></div></div></section>
+<section id="data"><div class="w"><h2>印刷データ</h2><p>色は自由です。大きさはミリ。全部、サポートなしで刷る向きに置いてあります。時間と重さは、スライサーの計算です。</p>
+<div class="r"><a class="b" href="gurutto_yonmoku_all.zip" download>全部まとめてダウンロード（1.6MB）</a></div>
+<h3>A お試し版（3×3）　合計 約3時間50分・約81g（コマ6こ分）</h3><div class="hyo"><table class="p"><thead><tr><th>部品</th><th>大きさ</th><th>時間・重さ</th></tr></thead><tbody><tr><td><a href="stl/a1_test_frame_axle.stl" download>盤、回転軸</a><small>a1_test_frame_axle.stl</small></td><td class="n">104×77<br>高さ16</td><td class="n">55分<br>20g</td></tr><tr><td><a href="stl/a2_test_base_railplate.stl" download>土台、レール板</a><small>a2_test_base_railplate.stl</small></td><td class="n">173×137<br>高さ19</td><td class="n">2時間14分<br>48g</td></tr><tr><td><a href="stl/a3_test_pieces_x3.stl" download>コマ3こ。<strong>色を変えて2回</strong></a><small>a3_test_pieces_x3.stl</small></td><td class="n">86×24<br>高さ8</td><td class="n">21分<br>7g（1回）</td></tr></tbody></table></div>
+<p class="usui">盤とコマは、本人が刷った時はアイロン（表面をならす設定）をかけました。回転軸とコマは、同じ部品を刷って確かめましたが、このならべ方では刷っていません。</p>
+<h3>B 5×5のゲーム（箱型）。盤もコマも全部の部品　合計 約12時間50分・約330g</h3><div class="hyo"><table class="p"><thead><tr><th>部品</th><th>大きさ</th><th>時間・重さ</th></tr></thead><tbody><tr><td><a href="stl/b1_base.stl" download>土台</a><small>b1_base.stl</small></td><td class="n">174×174<br>高さ19</td><td class="n">2時間48分<br>80g</td></tr><tr><td><a href="stl/b2_lid.stl" download>ふた</a><small>b2_lid.stl</small></td><td class="n">174×174<br>高さ25</td><td class="n">3時間4分<br>104g</td></tr><tr><td><a href="stl/b3_frame_axle.stl" download>盤、回転軸</a><small>b3_frame_axle.stl</small></td><td class="n">152×125<br>高さ16</td><td class="n">2時間5分<br>44g</td></tr><tr><td><a href="stl/b4_railplate.stl" download>レール板</a><small>b4_railplate.stl</small></td><td class="n">156×138<br>高さ16</td><td class="n">2時間4分<br>39g</td></tr><tr><td><a href="stl/b5_pieces_circle_x12.stl" download>輪のコマ12こ</a><small>b5_pieces_circle_x12.stl</small></td><td class="n">117×86<br>高さ8</td><td class="n">1時間22分<br>28g</td></tr><tr><td><a href="stl/b6_pieces_cross_x12.stl" download>×のコマ12こ。輪とちがう色で</a><small>b6_pieces_cross_x12.stl</small></td><td class="n">117×86<br>高さ8</td><td class="n">1時間21分<br>28g</td></tr><tr><td><a href="stl/b7_lid_mark.stl" download>ふたの印4つ</a><small>b7_lid_mark.stl</small></td><td class="n">75×75<br>高さ1</td><td class="n">4分<br>1g</td></tr></tbody></table></div>
+<h3>ほかにいる物</h3><ul><li>太さ1.75mmのフィラメントの切れはし。ちょうつがいの棒にします。A は約28mmを2本、B は約17mmを2本</li><li>すべり止めのシール 4つ。土台のうらの4すみにはります。ないと、片手で回した時に、土台もいっしょに回ります</li><li>接着剤と、テープを少し</li></ul></div></section>
+<section id="suru"><div class="w"><h2>刷り方</h2><p>お試し版が、うまくいった設定です。</p>
+<ul><li>PLA、0.4mmノズル、中の埋め方15%、サポートなし、外側ブリム5mm</li><li>5×5の土台とふたは174mm角。ブリムを入れて184mm。220mm角の台で考えました</li><li><strong>回転軸は、立てたまま刷ります。</strong>うすいうでが、ばねになります</li><li>盤の床の穴と、回転軸のまわりに残ったかすは、ていねいに取ってください。コマのすべりと、回りぐあいが変わります</li></ul>
+<p>とちゅうで1回、はしのコマのブリムがはがれて止めました。台の板を洗って刷り直したら、うまくいきました。</p></div></section>
+<section id="kumu"><div class="w"><h2>組み立て</h2><p>絵は5×5（B）です。お試し版（A）も、1〜3は同じです。</p>
+<div class="e">
+<figure><img src="e/kumu1.jpg" alt="土台にレール板をのせ、左右から棒を通す図" width="960" height="697" loading="lazy"><figcaption>1. 土台にレール板をのせる。左右のちょうつがいに、フィラメントの棒を1本ずつ通す。抜けそうなら、外がわのはしに接着剤を少し</figcaption></figure>
+<figure><img src="e/kumu2.jpg" alt="うら返して、回転軸をさす図" width="960" height="697" loading="lazy"><figcaption>2. うら返して、回転軸をさす。ゆるければ、うらからテープでとめる</figcaption></figure>
+<figure><img src="e/kumu3.jpg" alt="盤を回転軸にのせる図" width="960" height="697" loading="lazy"><figcaption>3. 盤を、回転軸にのせて押しこむ。くるっと回して、90度ごとにカチッと止まればよい</figcaption></figure>
+<figure><img src="e/tojiru.jpg" alt="ふたを閉めた箱" width="960" height="697" loading="lazy"><figcaption>4. 5×5は、ふたのへこみに印を4つはる。コマをますに入れたまま、ふたを閉める</figcaption></figure></div>
+<p class="usui">ふたが、持ち運んでも外れないかたさで止まるかは、まだ分かりません。心配なら、輪ゴムをかけてください。</p></div></section>
+<section id="asobu"><div class="w"><h2>遊び方</h2><p>コマは12こずつ。交代で、1手ずつ進めます。いちばん上の盤で、ためせます。1人の時は、コンピューターが相手をします。</p>
+<ol><li>1手でできるのは、どちらか1つ。<strong>あいている好きなますに、コマを置く</strong>。または、<strong>盤を好きな向きに回して、起こす</strong>。回さずに起こしてもよい</li><li>起こすと、コマは全部手前へ落ちる。<strong>落ちた後に、自分のコマが4つならんでいたら勝ち</strong>。たて、よこ、ななめ、どれでもよい</li><li>ねかせたまま4つならんでも、まだ勝ちではない</li><li>相手が起こしたすぐ次は、起こせない。コマを置く。コマがない人だけは、起こしてよい</li><li>2人とも4つならんだら、決まらずに、そのまま続ける</li><li>2人ともコマを使い切ったら、そこで終わり。その時に4つならんでいる人の勝ち。どちらもいない時と、2人ともならんでいる時は、後の人の勝ち</li></ol>
+<div class="e"><figure><img src="e/akeru.jpg" alt="ふたを開けて、コマ入れにした所" width="960" height="697" loading="lazy"><figcaption>ふたは、ひっくり返すとコマ入れになる</figcaption></figure><figure><img src="e/mawasu.jpg" alt="盤を回している所" width="960" height="697" loading="lazy"><figcaption>ねかせたまま、くるっと回す</figcaption></figure></div>
+<p class="usui">コンピューターどうしで547回戦わせると、先の人が57%、後の人が43%勝ちました。強さによって大きく変わるので、目安です。人どうしでは、まだ確かめていません。1回ごとに、先と後を交代してください。</p></div></section>
+<section id="naosu"><div class="w"><h2>直した所</h2><p>作りかえる人のために、うまくいかなかった事も書いておきます。</p>
+<div class="hyo"><table><thead><tr><th>はじめ</th><th>起きた事</th><th>直し方</th></tr></thead><tbody>
+<tr><td>コマのうらの丸い出っぱりが、柱の間を通る</td><td>19回のうち5回、コマがくるっと回って、ひっかかった</td><td>出っぱりを四角にして、レールの間をすべらせる</td></tr>
+<tr><td>盤の床に、いつもレールがある</td><td>刷る前に気づいた。90度回すと、レールが横向きになって落とせない</td><td>起こした時だけ、下からレールが出てくる</td></tr>
+<tr><td>回転軸と盤のかみ合いが、約1.2mm</td><td>盤が、はまらなかった</td><td>回転軸の頭を高くした</td></tr>
+<tr><td>カチッと、強くはまる回転軸</td><td>はまる勢いで、まん中のコマが約30度ななめになった</td><td>出っぱりを低く、なだらかにした。コマが飛ばなくなった</td></tr>
+<tr><td>箱が162mm角</td><td>刷る前に気づいた。回すと、盤の角が外へ飛び出る</td><td>174mm角にした</td></tr></tbody></table></div></div></section>
+<section id="sekkei"><div class="w"><h2>設計ファイル</h2><p><a href="https://openscad.org/" rel="noopener">OpenSCAD</a>（無料）の形です。2つを同じフォルダに置いて開きます。</p>
+<div class="hyo"><table class="p"><thead><tr><th>ファイル</th></tr></thead><tbody>
+<tr><td><a href="scad/shikumi_3x3.scad" download>shikumi_3x3.scad</a><small>お試し版と、しくみの元。先頭の PART を k_waku（盤）、k_ita（レール板）、k_dodai（土台）、k_jikuY1（回転軸）、k_koma2（コマ）にすると、その部品が出る</small></td></tr>
+<tr><td><a href="scad/hako_5x5.scad" download>hako_5x5.scad</a><small>箱。PART を m_waku、m_ita、m_dodai、m_futa（ふた）、m_koma0（輪のコマ）、m_koma1（×のコマ）、m_shirushi（印）にする。回転軸は3×3と同じ物</small></td></tr></tbody></table></div>
+<p>盤とレール板は、出すのに数分かかります。回転軸がきつい、ゆるい時は、shikumi_3x3.scad の JY を変えます。はじめの数字が、出っぱりの先の半径です。大きいほど、しっかり止まります。</p></div></section>
+</main><footer><div class="w">作った人：鮭寺の奴（YouTube）。形も色も、自由に変えて作ってください。できた人は、動画のコメントで教えてください。</div></footer>
+<script>
+// 決まりどおりに遊べる盤。r＝手前から何段目、i＝r*5+c。t＝0が先（赤）、1が後（金）
+(()=>{const ban=document.getElementById("ban"),iu=document.getElementById("iu"),aite=document.getElementById("aite"),jibun=document.getElementById("jibun"),K=[...document.querySelectorAll("[data-k]")],NA=["赤","金"],MA=["○","×"],LN=[],KO=12;
+for(let r=0;r<5;r++)for(let c=0;c<5;c++)for(const[a,b]of[[0,1],[1,0],[1,1],[1,-1]]){const R=r+3*a,C=c+3*b;if(R<5&&C>=0&&C<5)LN.push([0,1,2,3].map(i=>(r+i*a)*5+c+i*b))}
+const mawasu=(i,k)=>{let r=Math.floor(i/5),c=i%5;for(let j=0;j<k;j++)[r,c]=[4-c,r];return r*5+c};
+// ---- コンピューター：盤を25個の印（ビット）で持ち、数手先まで読む
+const FULL=(1<<25)-1,LM=LN.map(l=>l.reduce((m,i)=>m|1<<i,0)),kazu=x=>{let n=0;while(x){x&=x-1;n++}return n},aru=b=>LM.some(l=>(b&l)===l),SU=[0,1,2,3].map(k=>{const s=[...Array(5)].map(()=>[]);for(let i=0;i<25;i++){const j=mawasu(i,k);s[j%5][Math.floor(j/5)]=1<<i}return s}),OM=[0,1,4,12,40];
+const otosu=(a,b,k)=>{let x=0,y=0;SU[k].forEach((s,c)=>{let r=0;for(const m of s)if(a&m)x|=1<<r++*5+c;else if(b&m)y|=1<<r++*5+c});return[x,y]};
+const ten=(a,b)=>{let v=0;for(const l of LM){const x=kazu(a&l),y=kazu(b&l);if(!y)v+=OM[x];if(!x)v-=OM[y]}return v},hantei=(a,b)=>{const x=aru(a),y=aru(b);return x===y?0:x?1:-1};
+const yomu=(a,b,ok,d,al,be,sen)=>{const na=kazu(a)>=KO,nb=kazu(b)>=KO;if(na&&nb)return(hantei(a,b)||(sen?-1:1))*800;if(!d)return ten(a,b);let v,m=-1e9;
+ if((!ok||na)&&a|b)for(let k=0;k<4;k++){const[x,y]=otosu(a,b,k),w=hantei(x,y);v=w?w*(900+d):-yomu(y,x,true,d-1,-be,-al,!sen);if(v>m){m=v;if(v>al)al=v;if(al>=be)return m}}
+ if(!na)for(let e=FULL&~(a|b);e;e&=e-1){v=-yomu(b,a|e&-e,false,d-1,-be,-al,!sen);if(v>m){m=v;if(v>al)al=v;if(al>=be)return m}}return m};
+// 手をえらぶ。返す物：{k}＝回して起こす、{i}＝置く
+const erabu=(P,te,oko,d)=>{let a=0,b=0;for(const p of P)if(p.t===te)a|=1<<p.i;else b|=1<<p.i;const na=kazu(a)>=KO,M=[];if((!oko||na)&&P.length)for(let k=0;k<4;k++)M.push({k});if(!na)for(let i=0;i<25;i++)if(!((a|b)>>i&1))M.push({i});
+ for(let i=M.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[M[i],M[j]]=[M[j],M[i]]}
+ if(!d)return M[0];let bs=-1e9,s=M[0];for(const m of M){let v;if(m.k!==undefined){const[x,y]=otosu(a,b,m.k),w=hantei(x,y);v=w?w*999:-yomu(y,x,true,d-1,-1e9,-bs,te===1)}else v=-yomu(b,a|1<<m.i,false,d-1,-1e9,-bs,te===1);if(v>bs){bs=v;s=m}}return s};
+// ---- 画面
+let P=[],te,oko,nokori,owari,mati,ban_no=0;const at=i=>P.find(p=>p.i===i),naran=t=>LN.filter(l=>l.every(i=>at(i)?.t===t)),oku=(o,i)=>{o.style.left=i%5*20+"%";o.style.top=(4-Math.floor(i/5))*20+"%"},pc=()=>+aite.value&&te!==+jibun.value,hayai=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+const matu=(ms,f)=>{const n=ban_no;setTimeout(()=>{if(n===ban_no)f()},hayai()?0:ms)};
+const oku1=i=>{const o=document.createElement("i");o.className="k"+te;o.innerHTML=`<span>${MA[te]}</span>`;oku(o,i);ban.append(o);P.push({i,t:te,o});nokori[te]--;oko=false;tugi()};
+const B=[...Array(25)].map((_,i)=>{const b=document.createElement("button");oku(b,i);b.setAttribute("aria-label",`手前から${Math.floor(i/5)+1}段目、左から${i%5+1}番目`);b.onclick=()=>{if(!owari&&!mati&&!pc()&&!at(i)&&nokori[te])oku1(i)};ban.append(b);return b});
+const dare=t=>!+aite.value?NA[t]+MA[t]:t===+jibun.value?`あなた（${NA[t]}${MA[t]}）`:`コンピューター（${NA[t]}${MA[t]}）`;
+const hyouji=s=>{iu.textContent=s||`${dare(te)}の番。残り${nokori[te]}こ。`+(nokori[te]?oko?"相手が起こしたので、置く":P.length?"置くか、起こすか":"好きなますに置く":"コマがないので、起こす");const t=owari||mati||pc();K.forEach(b=>b.disabled=t||!P.length||(oko&&nokori[te]>0));B.forEach((b,i)=>b.disabled=t||!nokori[te]||!!at(i))};
+const kati=(t,s="")=>{owari=true;naran(t).flat().forEach(i=>at(i).o.classList.add("w"));hyouji(s+dare(t)+"の勝ち！")};
+const jun=()=>{hyouji();if(!owari&&pc())matu(500,()=>{/* よわい：10回に4回は、考えずに指す */const m=erabu(P,te,oko,aite.value==="1"&&Math.random()<.4?0:+aite.value);if(m.k!==undefined)okosu(m.k);else oku1(m.i)})};
+const tugi=()=>{te=1-te;if(!nokori[0]&&!nokori[1]){const a=naran(0).length>0,b=naran(1).length>0;return kati(a&&!b?0:1,a!==b?"使い切って終わり。":"使い切って終わり。決まらないので、後の人の勝ち。")}jun()};
+const okosu=k=>{mati=true;hyouji(k?"くるっ…":"ざーっ…");ban.classList.add("t");ban.style.transform=`rotate(${k===3?-90:k*90}deg)`;
+ matu(k?520:0,()=>{ban.classList.remove("t");ban.style.transform="";P.forEach(p=>{p.i=mawasu(p.i,k);p.o.classList.remove("t");oku(p.o,p.i)});ban.offsetWidth;
+  for(let c=0;c<5;c++)P.filter(p=>p.i%5===c).sort((a,b)=>a.i-b.i).forEach((p,r)=>{p.i=r*5+c;p.o.classList.add("t");oku(p.o,p.i)});
+  matu(450,()=>{mati=false;oko=true;const a=naran(0).length>0,d=naran(1).length>0;if(a!==d)kati(a?0:1);else tugi()})})};
+K.forEach(b=>b.onclick=()=>{if(!b.disabled)okosu(+b.dataset.k)});
+const hajime=()=>{ban_no++;P.forEach(p=>p.o.remove());P=[];te=0;oko=owari=mati=false;nokori=[KO,KO];ban.classList.remove("t");ban.style.transform="";document.getElementById("junban").hidden=!+aite.value;jun()};
+document.getElementById("hajime").onclick=aite.onchange=jibun.onchange=hajime;hajime();window.__ban=()=>({P:P.map(p=>[p.i,p.t]),te,owari,oko,mati,erabu:d=>erabu(P,te,oko,d)})})();
+</script></body></html>
